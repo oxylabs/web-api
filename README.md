@@ -3,7 +3,7 @@
 
 <p align="left">
   <a href="https://dashboard.oxylabs.io"><img src="https://img.shields.io/badge/%F0%9F%9A%80_Get_Started-FF6B35?style=for-the-badge" alt="Get started"></a>
-  <a href="https://developers.oxylabs.io/products/web-api"><img src="https://img.shields.io/badge/%F0%9F%93%9A_Documentation-4A90E2?style=for-the-badge" alt="Documentation"></a>
+  <a href="https://developers.oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=web-api&utm_campaign=banner&groupid=877"><img src="https://img.shields.io/badge/%F0%9F%93%9A_Documentation-4A90E2?style=for-the-badge" alt="Documentation"></a>
   <a href="https://dashboard.oxylabs.io"><img src="https://img.shields.io/badge/%F0%9F%93%8A_Dashboard-2EA44F?style=for-the-badge" alt="Dashboard"></a>
   <a href="https://discord.gg/Pds3gBmKMH"><img src="https://img.shields.io/badge/%F0%9F%92%AC_Discord-5865F2?style=for-the-badge" alt="Discord"></a>
   <a href="https://www.youtube.com/@oxylabs"><img src="https://img.shields.io/badge/%E2%96%B6%EF%B8%8F_YouTube-FF0000?style=for-the-badge" alt="YouTube"></a>
@@ -20,7 +20,7 @@
 - [Resources](#resources)
 - [Support](#support)
 
-Welcome to the official repository overview for Oxylabs' [Web API](https://developers.oxylabs.io/products/web-api), a reliable, fresh web data collection API for applications and AI agents. This guide is a developer-focused, technical reference covering what Web API is, how it works, its key features, agent integrations, and when it fits your web scraping, web searching, or RAG pipeline workflows. It also serves as the central hub linking to all Web API-related repositories, code examples, and integrations.
+Welcome to the official repository overview for Oxylabs' [Web API](https://developers.oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=web-api&groupid=877), a reliable, fresh web data collection API for applications and AI agents. This guide is a developer-focused, technical reference covering what Web API is, how it works, its key features, agent integrations, and when it fits your web scraping, web searching, or RAG pipeline workflows. It also serves as the central hub linking to all Web API-related repositories, code examples, and integrations.
 
 ## What is Web API?
 
@@ -30,8 +30,8 @@ It exposes two endpoints, one for each stage of web data acquisition:
 
 | Endpoint | Used for | Input |
 | --- | --- | --- |
-| [`/search`](https://developers.oxylabs.io/products/web-api/search) | Discovering and ranking organic web results (the Web Search API) | Keyword / query |
-| [`/scrape`](https://developers.oxylabs.io/products/web-api/scrape) | Rendering and extracting page data as Markdown, HTML, JSON, or screenshot (web scraping and data extraction) | Page URL |
+| [`/search`](https://developers.oxylabs.io/products/web-api/search?utm_source=github&utm_medium=referral&utm_content=web-api&groupid=877) | Discovering and ranking organic web results (the Web Search API) | Keyword / query |
+| [`/scrape`](https://developers.oxylabs.io/products/web-api/scrape?utm_source=github&utm_medium=referral&utm_content=web-api&groupid=877) | Rendering and extracting page data as Markdown, HTML, JSON, or screenshot (web scraping and data extraction) | Page URL |
 
 The endpoints are designed to be used together: search to find, scrape to read. Search results contain short snippets, so anything that needs to be accurate should come from a `/scrape` call.
 
@@ -55,7 +55,7 @@ In the [Oxylabs dashboard](https://dashboard.oxylabs.io), create a Web API insta
 export OXYLABS_WEB_API_KEY=your_api_key_here
 ```
 
-See the [Authentication](https://developers.oxylabs.io/products/web-api/authentication) steps for key handling and rotation.
+See the [Authentication](https://developers.oxylabs.io/products/web-api/authentication?utm_source=github&utm_medium=referral&utm_content=web-api&groupid=877) steps for key handling and rotation.
 
 ### 2. Search the web
 
@@ -147,7 +147,7 @@ for page in research("eu ai act compliance deadlines"):
     print(page["content"][:500])
 ```
 
-Node.js and Python snippets for each endpoint are in the [official documentation](https://developers.oxylabs.io/products/web-api). Using an AI agent instead? Jump to [Agent-native web access](#agent-native-web-access-ai-agent-integrations).
+Node.js and Python snippets for each endpoint are in the [official documentation](https://developers.oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=web-api&groupid=877). Using an AI agent instead? Jump to [Agent-native web access](#agent-native-web-access-ai-agent-integrations).
 
 **Ready to try it?** Claim the welcome credits and [start for free](https://dashboard.oxylabs.io).
 
@@ -159,7 +159,7 @@ Web API combines web searching, web scraping, and data extraction behind one RES
 
 Returns ranked organic web results for a keyword or query. Each result includes a title, a URL, a short snippet (`outline`), and its position. Set `max_results` to control how many results you get; the response echoes the `query`, `location`, and `max_results` it used. Search is synchronous only.
 
-Snippets are truncated, so use `/search` to *discover* pages and `/scrape` to *read* them. Full parameters are in the [/search documentation](https://developers.oxylabs.io/products/web-api/search).
+Snippets are truncated, so use `/search` to *discover* pages and `/scrape` to *read* them. Full parameters are in the [/search documentation](https://developers.oxylabs.io/products/web-api/search?utm_source=github&utm_medium=referral&utm_content=web-api&groupid=877).
 
 ### Web scraping: `/v1/scrape`
 
@@ -185,7 +185,7 @@ Fetches a page by URL and handles headless rendering, proxy rotation, access cha
 
 **Geo-targeting (`location`).** Requests are routed through localized proxy exit nodes so that regional pricing, language variations, and region-exclusive content are served correctly.
 
-Full parameters and the output dictionary are in the [/scrape documentation](https://developers.oxylabs.io/products/web-api/scrape).
+Full parameters and the output dictionary are in the [/scrape documentation](https://developers.oxylabs.io/products/web-api/scrape?utm_source=github&utm_medium=referral&utm_content=web-api&groupid=877).
 
 ### AI-powered data extraction (AI Parsing)
 
@@ -206,11 +206,11 @@ Request `output: ["json"]` and add a `json` object to extract custom fields from
 }
 ```
 
-> **Note:** AI parsing uses significantly more account credit than a regular `/scrape` request. See [AI Parsing](https://developers.oxylabs.io/products/web-api/scrape/ai-parsing) for schema patterns and localized extraction.
+> **Note:** AI parsing uses significantly more account credit than a regular `/scrape` request. See [AI Parsing](https://developers.oxylabs.io/products/web-api/scrape/ai-parsing?utm_source=github&utm_medium=referral&utm_content=web-api&groupid=877) for schema patterns and localized extraction.
 
 ### Dedicated scrapers
 
-Beyond generic URL scraping, target-specific scrapers are available at `POST /v1/scrape/{target}/{collection}`. They take target-specific parameters (for example ASINs or store zip codes) and return structured fields under `results[].json`. Target overviews cover Google, Amazon, YouTube, Bing, AI & LLMs, and Commerce. Head over to [Dedicated Scrapers](https://developers.oxylabs.io/products/web-api/scrape/dedicated-scrapers) documentation to learn about specific targets.
+Beyond generic URL scraping, target-specific scrapers are available at `POST /v1/scrape/{target}/{collection}`. They take target-specific parameters (for example ASINs or store zip codes) and return structured fields under `results[].json`. Target overviews cover Google, Amazon, YouTube, Bing, AI & LLMs, and Commerce. Head over to [Dedicated Scrapers](https://developers.oxylabs.io/products/web-api/scrape/dedicated-scrapers?utm_source=github&utm_medium=referral&utm_content=web-api&groupid=877) documentation to learn about specific targets.
 
 ```bash
 curl https://webapi.oxylabs.io/v1/scrape/amazon/product \
@@ -235,11 +235,11 @@ Three ways to receive `/scrape` results, depending on volume and latency needs:
 | Async single (polling) | `POST /v1/async/scrape/{source}` | 1 | High concurrency and volume |
 | Async batch (bulk queue) | `POST /v1/async/scrape/batch/{source}` | 5,000 | Bulk ingestion |
 
-Async results can be retrieved by polling, by webhook (`callback_url`), or by delivery to cloud storage (`s3`, `s3_gzip`, `s3_compatible`, `gcs`, or `tos`). Batch routing is available for select sources only, and some endpoints (for example YouTube downloads, ChatGPT, Gemini, and Perplexity) do not support real-time delivery. Visit the [Delivery Modes](https://developers.oxylabs.io/products/web-api/scrape/delivery-modes) page for more information.
+Async results can be retrieved by polling, by webhook (`callback_url`), or by delivery to cloud storage (`s3`, `s3_gzip`, `s3_compatible`, `gcs`, or `tos`). Batch routing is available for select sources only, and some endpoints (for example YouTube downloads, ChatGPT, Gemini, and Perplexity) do not support real-time delivery. Visit the [Delivery Modes](https://developers.oxylabs.io/products/web-api/scrape/delivery-modes?utm_source=github&utm_medium=referral&utm_content=web-api&groupid=877) page for more information.
 
 ### Authentication, errors, and request IDs
 
-Every request uses a Bearer API key from a Web API instance (check the [Authentication](https://developers.oxylabs.io/products/web-api/authentication) page). Each response carries a `metadata.request_id`; include it in support tickets. For HTTP status codes and retry guidance, refer to [Troubleshooting](https://developers.oxylabs.io/products/web-api/troubleshooting).
+Every request uses a Bearer API key from a Web API instance (check the [Authentication](https://developers.oxylabs.io/products/web-api/authentication?utm_source=github&utm_medium=referral&utm_content=web-api&groupid=877) page). Each response carries a `metadata.request_id`; include it in support tickets. For HTTP status codes and retry guidance, refer to [Troubleshooting](https://developers.oxylabs.io/products/web-api/troubleshooting?utm_source=github&utm_medium=referral&utm_content=web-api&groupid=877).
 
 ## Agent-native web access: AI agent integrations
 
@@ -254,7 +254,7 @@ Web API is built to be plugged into AI agents, coding assistants (such as Claude
 
 ### Option 1: Integration prompt
 
-Paste the integration prompt from the [Web API documentation](https://developers.oxylabs.io/products/web-api) into an AI coding agent (Claude Code, Cursor, Copilot). The agent reads the single-page [For Agents](https://developers.oxylabs.io/products/web-api/for-agents) specification, which contains the base URL, authentication, both endpoint schemas, reference code, error and retry rules, and a checklist. The agent decides whether your project's code will call the API at runtime or whether the agent itself needs web access in the current session, and then proceeds accordingly.
+Paste the integration prompt from the [Web API documentation](https://developers.oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=web-api&groupid=877) into an AI coding agent (Claude Code, Cursor, Copilot). The agent reads the single-page [For Agents](https://developers.oxylabs.io/products/web-api/for-agents?utm_source=github&utm_medium=referral&utm_content=web-api&groupid=877) specification, which contains the base URL, authentication, both endpoint schemas, reference code, error and retry rules, and a checklist. The agent decides whether your project's code will call the API at runtime or whether the agent itself needs web access in the current session, and then proceeds accordingly.
 
 If your agent can't fetch URLs, `for-agents.md` is plain, self-contained Markdown that you can paste in directly.
 
@@ -272,7 +272,7 @@ The [`oxylabs/web-api-skills`](https://github.com/oxylabs/web-api-skills) reposi
 | `oxylabs-web-research` | The research method: search, pick sources, read, cite |
 | `migrate-to-oxylabs` | Porting a codebase off Tavily, Exa, Firecrawl, Perplexity, Brave, or Linkup |
 
-Set `OXYLABS_WEB_API_KEY` from a Web API instance (a key from another Oxylabs product will return `401`), start a new session, and run `/skills` to confirm all three loaded. Details can be found in the [Agent Skills](https://developers.oxylabs.io/ai-workflows/agent-skills) page.
+Set `OXYLABS_WEB_API_KEY` from a Web API instance (a key from another Oxylabs product will return `401`), start a new session, and run `/skills` to confirm all three loaded. Details can be found in the [Agent Skills](https://developers.oxylabs.io/ai-workflows/agent-skills?utm_source=github&utm_medium=referral&utm_content=web-api&groupid=877) page.
 
 ### Option 3: MCP server
 
@@ -310,7 +310,7 @@ For Claude Desktop or Cursor, add this to your MCP configuration:
 | `list_scrapers` | List implemented scrape endpoints, or describe one |
 | `scrape_target` | Call a target-specific endpoint (`endpoint`, `params`) |
 
-Prerequisites are a Web API key plus `uv` and Python 3.10 or higher. The server can also run over HTTP for a team or for agents that can't start local processes; it has no authentication of its own, so keep it behind a VPN or an authenticated ingress. Configuration variables (rate limit, timeout, retries) are listed in the [MCP documentation](https://developers.oxylabs.io/ai-workflows/mcp).
+Prerequisites are a Web API key plus `uv` and Python 3.10 or higher. The server can also run over HTTP for a team or for agents that can't start local processes; it has no authentication of its own, so keep it behind a VPN or an authenticated ingress. Configuration variables (rate limit, timeout, retries) are listed in the [MCP documentation](https://developers.oxylabs.io/ai-workflows/mcp?utm_source=github&utm_medium=referral&utm_content=web-api&groupid=877).
 
 **Claude Code plugin.** Claude Code can take the skills repository as a plugin, which wires the skills and the MCP server together:
 
@@ -403,37 +403,37 @@ Pick by how much of the pipeline you want to own:
 
 | If you need to… | Use |
 | --- | --- |
-| Give an AI agent live web search and page reading, with cited sources | [Web API](https://developers.oxylabs.io/products/web-api) |
-| Get structured data from supported targets, search results, or e-commerce pages | [Web Scraper API](https://developers.oxylabs.io/products/web-scraper-api) |
-| Fetch protected pages without browser interactions | [Web Unblocker](https://developers.oxylabs.io/products/web-unblocker) |
-| Click, fill forms, take screenshots, or automate with Playwright or Puppeteer | [Agent Browser](https://developers.oxylabs.io/products/agent-browser) |
-| Use your own HTTP client with proxy authentication, rotation, or sticky sessions | [Proxies](https://developers.oxylabs.io/products/proxies) |
+| Give an AI agent live web search and page reading, with cited sources | [Web API](https://developers.oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=web-api&groupid=877) |
+| Get structured data from supported targets, search results, or e-commerce pages | [Web Scraper API](https://developers.oxylabs.io/products/web-scraper-api?utm_source=github&utm_medium=referral&utm_content=web-api&groupid=877) |
+| Fetch protected pages without browser interactions | [Web Unblocker](https://developers.oxylabs.io/products/web-unblocker?utm_source=github&utm_medium=referral&utm_content=web-api&groupid=877) |
+| Click, fill forms, take screenshots, or automate with Playwright or Puppeteer | [Agent Browser](https://developers.oxylabs.io/products/agent-browser?utm_source=github&utm_medium=referral&utm_content=web-api&groupid=877) |
+| Use your own HTTP client with proxy authentication, rotation, or sticky sessions | [Proxies](https://developers.oxylabs.io/products/proxies?utm_source=github&utm_medium=referral&utm_content=web-api&groupid=877) |
 
 ## Resources
 
 ### Try Web API
 
 - Start a trial in the  [Oxylabs dashboard](https://dashboard.oxylabs.io): create a Web API instance and generate your API key.
-- Read the [documentation](https://developers.oxylabs.io/products/web-api): the full, up-to-date reference for every endpoint and parameter.
+- Read the [documentation](https://developers.oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=web-api&groupid=877): the full, up-to-date reference for every endpoint and parameter.
 
 ### Learning resources for developers
 
 | Resource | What you will learn |
 | --- | --- |
-| [Web API overview](https://developers.oxylabs.io/products/web-api) | Search-to-scrape workflow, manual integration, and AI agent integration |
-| [Authentication](https://developers.oxylabs.io/products/web-api/authentication) | Key handling, header requirements, rotation, and troubleshooting |
-| [/search](https://developers.oxylabs.io/products/web-api/search) | Request parameters and response schema for the Web Search API |
-| [/scrape](https://developers.oxylabs.io/products/web-api/scrape) | Request parameters, output formats, JavaScript rendering, and geo-targeting |
-| [Dedicated Scrapers](https://developers.oxylabs.io/products/web-api/scrape/dedicated-scrapers) | Target-specific parsed endpoints (Google, Amazon, YouTube, Bing, and more) |
-| [AI Parsing](https://developers.oxylabs.io/products/web-api/scrape/ai-parsing) | Structured JSON extraction with prompts and JSON Schemas |
-| [Delivery Modes](https://developers.oxylabs.io/products/web-api/scrape/delivery-modes) | Realtime, async single-job, and batch delivery; webhooks and cloud storage |
-| [For Agents](https://developers.oxylabs.io/products/web-api/for-agents) | A single-page specification written for AI agents |
-| [Agent Skills](https://developers.oxylabs.io/ai-workflows/agent-skills) | Installing and choosing between skills and MCP |
-| [MCP Server](https://developers.oxylabs.io/ai-workflows/mcp) | Tools, installation, hosting, and configuration |
-| [Troubleshooting](https://developers.oxylabs.io/products/web-api/troubleshooting) | HTTP status codes, retry logic, and troubleshooting tips |
-| [API Reference](https://developers.oxylabs.io/api-reference) | Endpoint-level reference, including [Core Endpoints](https://developers.oxylabs.io/api-reference/core-endpoints) |
+| [Web API overview](https://developers.oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=web-api&groupid=877) | Search-to-scrape workflow, manual integration, and AI agent integration |
+| [Authentication](https://developers.oxylabs.io/products/web-api/authentication?utm_source=github&utm_medium=referral&utm_content=web-api&groupid=877) | Key handling, header requirements, rotation, and troubleshooting |
+| [/search](https://developers.oxylabs.io/products/web-api/search?utm_source=github&utm_medium=referral&utm_content=web-api&groupid=877) | Request parameters and response schema for the Web Search API |
+| [/scrape](https://developers.oxylabs.io/products/web-api/scrape?utm_source=github&utm_medium=referral&utm_content=web-api&groupid=877) | Request parameters, output formats, JavaScript rendering, and geo-targeting |
+| [Dedicated Scrapers](https://developers.oxylabs.io/products/web-api/scrape/dedicated-scrapers?utm_source=github&utm_medium=referral&utm_content=web-api&groupid=877) | Target-specific parsed endpoints (Google, Amazon, YouTube, Bing, and more) |
+| [AI Parsing](https://developers.oxylabs.io/products/web-api/scrape/ai-parsing?utm_source=github&utm_medium=referral&utm_content=web-api&groupid=877) | Structured JSON extraction with prompts and JSON Schemas |
+| [Delivery Modes](https://developers.oxylabs.io/products/web-api/scrape/delivery-modes?utm_source=github&utm_medium=referral&utm_content=web-api&groupid=877) | Realtime, async single-job, and batch delivery; webhooks and cloud storage |
+| [For Agents](https://developers.oxylabs.io/products/web-api/for-agents?utm_source=github&utm_medium=referral&utm_content=web-api&groupid=877) | A single-page specification written for AI agents |
+| [Agent Skills](https://developers.oxylabs.io/ai-workflows/agent-skills?utm_source=github&utm_medium=referral&utm_content=web-api&groupid=877) | Installing and choosing between skills and MCP |
+| [MCP Server](https://developers.oxylabs.io/ai-workflows/mcp?utm_source=github&utm_medium=referral&utm_content=web-api&groupid=877) | Tools, installation, hosting, and configuration |
+| [Troubleshooting](https://developers.oxylabs.io/products/web-api/troubleshooting?utm_source=github&utm_medium=referral&utm_content=web-api&groupid=877) | HTTP status codes, retry logic, and troubleshooting tips |
+| [API Reference](https://developers.oxylabs.io/api-reference?utm_source=github&utm_medium=referral&utm_content=web-api&groupid=877) | Endpoint-level reference, including [Core Endpoints](https://developers.oxylabs.io/api-reference/core-endpoints?utm_source=github&utm_medium=referral&utm_content=web-api&groupid=877) |
 
-Every documentation page is also available as Markdown by adding `.md` to its URL, and a complete index for LLMs is published at [llms.txt](https://developers.oxylabs.io/llms.txt).
+Every documentation page is also available as Markdown by adding `.md` to its URL, and a complete index for LLMs is published at [llms.txt](https://developers.oxylabs.io/llms.txt?utm_source=github&utm_medium=referral&utm_content=web-api&groupid=877).
 
 ### Related repositories
 
