@@ -235,7 +235,7 @@ Three ways to receive `/scrape` results, depending on volume and latency needs:
 | Async single (polling) | `POST /v1/async/scrape/{source}` | 1 | High concurrency and volume |
 | Async batch (bulk queue) | `POST /v1/async/scrape/batch/{source}` | 5,000 | Bulk ingestion |
 
-Async results can be retrieved by polling, by webhook (`callback_url`), or by delivery to cloud storage (`s3`, `s3_gzip`, `s3_compatible`, `gcs`, or `tos`). Batch routing is available for select sources only, and some endpoints (for example YouTube downloads, ChatGPT, Gemini, and Perplexity) do not support real-time delivery. Visit the [Delivery Modes](https://developers.oxylabs.io/products/web-api/scrape/delivery-modes?utm_source=github&utm_medium=referral&utm_content=web-api&groupid=877) page for more information.
+Async results can be retrieved by polling, by webhook (`callback_url`), or by delivery to cloud storage (`s3`, `s3_gzip`, `s3_compatible`, `gcs`, or `tos`). Batch routing is available for select sources only, and some endpoints (for example YouTube downloads, ChatGPT, and Gemini) do not support real-time delivery. Visit the [Delivery Modes](https://developers.oxylabs.io/products/web-api/scrape/delivery-modes?utm_source=github&utm_medium=referral&utm_content=web-api&groupid=877) page for more information.
 
 ### Authentication, errors, and request IDs
 
