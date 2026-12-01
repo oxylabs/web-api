@@ -149,7 +149,7 @@ for page in research("eu ai act compliance deadlines"):
 
 Node.js and Python snippets for each endpoint are in the [official documentation](https://developers.oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=web-api&groupid=877). Using an AI agent instead? Jump to [Agent-native web access](#agent-native-web-access-ai-agent-integrations).
 
-**Ready to try it?** Claim the welcome credits and [start for free](https://dashboard.oxylabs.io).
+**Ready to try it?** [Get started in the dashboard](https://dashboard.oxylabs.io). To evaluate our products before purchasing, you may request a free trial by submitting an inquiry. Free trials are subject to approval and involve no upfront commitment.
 
 ## Features
 
@@ -413,7 +413,7 @@ Pick by how much of the pipeline you want to own:
 
 ### Try Web API
 
-- Start a trial in the  [Oxylabs dashboard](https://dashboard.oxylabs.io): create a Web API instance and generate your API key.
+- Get started in the  [Oxylabs dashboard](https://dashboard.oxylabs.io): create a Web API instance and generate your API key.
 - Read the [documentation](https://developers.oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=web-api&groupid=877): the full, up-to-date reference for every endpoint and parameter.
 
 ### Learning resources for developers
