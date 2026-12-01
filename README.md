@@ -35,6 +35,8 @@ It exposes two endpoints, one for each stage of web data acquisition:
 
 The endpoints are designed to be used together: search to find, scrape to read. Search results contain short snippets, so anything that needs to be accurate should come from a `/scrape` call.
 
+`/search` also has a dedicated variant, [`/search/companies`](https://developers.oxylabs.io/products/web-api/search/company?utm_source=github&utm_medium=referral&utm_content=web-api&groupid=877), which takes the same keyword input but returns structured company profiles instead of ranked links. See [Company search](#company-search-v1searchcompanies).
+
 ### How it works
 
 1. Send a query to `/v1/search` and get a ranked list of results with titles, URLs, and snippets.
@@ -160,6 +162,93 @@ Web API combines web searching, web scraping, and data extraction behind one RES
 Returns ranked organic web results for a keyword or query. Each result includes a title, a URL, a short snippet (`outline`), and its position. Set `max_results` to control how many results you get; the response echoes the `query`, `location`, and `max_results` it used. Search is synchronous only.
 
 Snippets are truncated, so use `/search` to *discover* pages and `/scrape` to *read* them. Full parameters are in the [/search documentation](https://developers.oxylabs.io/products/web-api/search?utm_source=github&utm_medium=referral&utm_content=web-api&groupid=877).
+
+### Company search: `/v1/search/companies`
+
+`/v1/search/companies` is a dedicated endpoint of `/v1/search` built for company research, lead qualification, and market mapping. It searches for companies by keyword and returns a structured profile for each match, covering industry, headquarters, employee count, revenue, website traffic analytics, and more.
+
+It returns the data itself rather than links to it, so each result is a complete profile and no follow-up `/v1/scrape` call is required. To read more about a company, pass its `website_url` to `/v1/scrape`.
+
+| | `/v1/search` | `/v1/search/companies` |
+| --- | --- | --- |
+| Returns | Ranked web pages: title, snippet, URL | Company profiles: firmographics, financials, web traffic |
+| Input | `query`, `max_results`, `location` | `query`, `max_results` |
+| Result usage | Scrape the result URLs | Use the profile fields directly |
+
+**Request parameters**
+
+| Parameter | What it does | Notes |
+| --- | --- | --- |
+| `query` | Search keyword or phrase | Required; between `1` and `2,048` characters |
+| `max_results` | Number of company profiles to return | Between `1` and `100`. Default: `10` |
+
+> **Note:** unknown or misspelled parameters are rejected with an HTTP `400 Bad Request` status code, not ignored. This includes `location`, which is supported by `/v1/search` but not by `/v1/search/companies`.
+
+```bash
+curl https://webapi.oxylabs.io/v1/search/companies \
+  -H "Authorization: Bearer $OXYLABS_WEB_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "query": "new energy sector companies",
+    "max_results": 3
+  }'
+```
+
+Every entry in the `results` array is a full profile:
+
+```json
+{
+  "state": "done",
+  "results": [
+    {
+      "name": "Energinet",
+      "website_url": "https://www.energinet.dk",
+      "linkedin_url": "https://www.linkedin.com/company/energinet-dk",
+      "description": "The energy sector is undergoing a large-scale transformation...",
+      "industry": "Utilities",
+      "type": "government agency",
+      "founded_year": 2005,
+      "employees_count": 2919,
+      "headquarters": {
+        "address": "Fredericia, Denmark",
+        "city": "Fredericia",
+        "state": null,
+        "country": "Denmark"
+      },
+      "funding": null,
+      "revenue_annual_usd": 8595737.0,
+      "web_traffic": {
+        "visits_monthly": 90140.0,
+        "avg_visit_duration_seconds": 31,
+        "global_rank": 496219,
+        "country_rank": 4506,
+        "history": [{ "month": "2026-08", "value": 86946.0 }]
+      }
+    }
+  ],
+  "params": { "query": "new energy sector companies", "max_results": 3 },
+  "metadata": { "timestamp": 1794323210, "request_id": "1794323210495749155" }
+}
+```
+
+**Profile fields**
+
+| Field | What it holds |
+| --- | --- |
+| `name`, `website_url`, `linkedin_url` | Company name, official website, and LinkedIn profile page |
+| `description` | Full company overview and business description |
+| `industry`, `type` | Industry classification and organization type (for example `"privately held"` or `"government agency"`) |
+| `founded_year`, `employees_count` | Year the company was established and estimated total headcount |
+| `headquarters` | `address`, `city`, `state`, and `country` of the main office |
+| `funding` | `total_usd`, `latest_round` (`type`, `date`, `amount_usd`), and `investors` |
+| `revenue_annual_usd` | Estimated annual revenue in USD |
+| `web_traffic` | `visits_monthly`, `avg_visit_duration_seconds`, `global_rank`, `country_rank`, and a `history` array of `{ month, value }` records |
+
+> **Note:** profile fields can be `null`. `founded_year`, `revenue_annual_usd`, and `headquarters.state` are `null` when the data is unavailable, and `funding` is `null` when the company has no recorded funding round. Check for `null` before using a field. The `results` array is always present, so an empty array means nothing matched.
+
+**Writing the query.** Keyword-shaped queries outperform sentence-shaped ones: send `new energy sector companies` rather than "Can you find me some companies that work in the new energy sector?". Keep one topic per request, since a compound query returns results that match neither half well. The same field also looks up a company you already know, by name (`Energinet`) or by domain (`energinet.dk`). `max_results` is a limit rather than a target: a query with fewer matches returns fewer profiles, ordered by relevance, best first.
+
+Full parameters and the output dictionary are in the [Company Search documentation](https://developers.oxylabs.io/products/web-api/search/company?utm_source=github&utm_medium=referral&utm_content=web-api&groupid=877).
 
 ### Web scraping: `/v1/scrape`
 
@@ -348,6 +437,7 @@ Reach for Web API when your application or AI agent needs live web data rather t
 | High-volume collection | Queue jobs and collect results by polling, webhook, or cloud storage | Async single or async batch (up to 5,000 jobs per request) |
 | Article and blog metadata for a database | Extract headline, author, publish date, and tags into typed records | `schema`-based AI parsing |
 | Moving an existing integration | An agent skill ports a codebase off Tavily, Exa, Firecrawl, Brave, or Linkup | `migrate-to-oxylabs` skill |
+| Company research, lead qualification, and market mapping | Keyword search returns structured company profiles directly, with no page reading step | `/search/companies` |
 
 ### Which approach fits?
 
@@ -356,6 +446,7 @@ Reach for Web API when your application or AI agent needs live web data rather t
 - **You need a few custom fields from an unusual layout:** use AI parsing with a `schema`. It costs more credit than a plain scrape, so use it where extraction logic would otherwise need maintenance.
 - **You need standardized fields from a supported target** (for example an Amazon product or a Google search page): use a dedicated scraper.
 - **You process thousands of URLs:** use async batch delivery rather than restricting real-time requests.
+- **You need companies rather than pages:** call `/search/companies`. It returns firmographics, financials, and web traffic as fields, so there is nothing left to scrape or parse.
 
 ## How Web API differs from other Oxylabs scrapers
 
@@ -423,6 +514,7 @@ Pick by how much of the pipeline you want to own:
 | [Web API overview](https://developers.oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=web-api&groupid=877) | Search-to-scrape workflow, manual integration, and AI agent integration |
 | [Authentication](https://developers.oxylabs.io/products/web-api/authentication?utm_source=github&utm_medium=referral&utm_content=web-api&groupid=877) | Key handling, header requirements, rotation, and troubleshooting |
 | [/search](https://developers.oxylabs.io/products/web-api/search?utm_source=github&utm_medium=referral&utm_content=web-api&groupid=877) | Request parameters and response schema for the Web Search API |
+| [/search/companies](https://developers.oxylabs.io/products/web-api/search/company?utm_source=github&utm_medium=referral&utm_content=web-api&groupid=877) | Request parameters and the company profile output dictionary for Company Search |
 | [/scrape](https://developers.oxylabs.io/products/web-api/scrape?utm_source=github&utm_medium=referral&utm_content=web-api&groupid=877) | Request parameters, output formats, JavaScript rendering, and geo-targeting |
 | [Dedicated Scrapers](https://developers.oxylabs.io/products/web-api/scrape/dedicated-scrapers?utm_source=github&utm_medium=referral&utm_content=web-api&groupid=877) | Target-specific parsed endpoints (Google, Amazon, YouTube, Bing, and more) |
 | [AI Parsing](https://developers.oxylabs.io/products/web-api/scrape/ai-parsing?utm_source=github&utm_medium=referral&utm_content=web-api&groupid=877) | Structured JSON extraction with prompts and JSON Schemas |
