@@ -270,7 +270,7 @@ The [`oxylabs/web-api-skills`](https://github.com/oxylabs/web-api-skills) reposi
 | --- | --- |
 | `oxylabs-web-api` | Mechanics: MCP tools, parameters, latency, errors, retries, plus a dependency-free CLI helper |
 | `oxylabs-web-research` | The research method: search, pick sources, read, cite |
-| `migrate-to-oxylabs` | Porting a codebase off Tavily, Exa, Firecrawl, Perplexity, Brave, or Linkup |
+| `migrate-to-oxylabs` | Porting a codebase off Tavily, Exa, Firecrawl, Brave, or Linkup |
 
 Set `OXYLABS_WEB_API_KEY` from a Web API instance (a key from another Oxylabs product will return `401`), start a new session, and run `/skills` to confirm all three loaded. Details can be found in the [Agent Skills](https://developers.oxylabs.io/ai-workflows/agent-skills?utm_source=github&utm_medium=referral&utm_content=web-api&groupid=877) page.
 
@@ -347,7 +347,7 @@ Reach for Web API when your application or AI agent needs live web data rather t
 | Search results, e-commerce, and video data from known targets | Pre-built scrapers return parsed JSON for supported targets | Dedicated scrapers (Google, Amazon, YouTube, Bing, and more) |
 | High-volume collection | Queue jobs and collect results by polling, webhook, or cloud storage | Async single or async batch (up to 5,000 jobs per request) |
 | Article and blog metadata for a database | Extract headline, author, publish date, and tags into typed records | `schema`-based AI parsing |
-| Moving an existing integration | An agent skill ports a codebase off Tavily, Exa, Firecrawl, Perplexity, Brave, or Linkup | `migrate-to-oxylabs` skill |
+| Moving an existing integration | An agent skill ports a codebase off Tavily, Exa, Firecrawl, Brave, or Linkup | `migrate-to-oxylabs` skill |
 
 ### Which approach fits?
 
