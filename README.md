@@ -51,7 +51,7 @@ You can be making requests in three steps – get an API key, search your query,
 
 ### 1. Get an API key
 
-In the [Oxylabs dashboard](https://dashboard.oxylabs.io), create a Web API instance, copy the API key from that instance, and export it in your terminal or project environment:
+In the [Oxylabs dashboard](https://dashboard.oxylabs.io/?utm_source=github&utm_medium=referral&utm_content=web-api&groupid=877), create a Web API instance, copy the API key from that instance, and export it in your terminal or project environment:
 
 ```bash
 export OXYLABS_WEB_API_KEY=your_api_key_here
@@ -151,7 +151,7 @@ for page in research("eu ai act compliance deadlines"):
 
 Node.js and Python snippets for each endpoint are in the [official documentation](https://developers.oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=web-api&groupid=877). Using an AI agent instead? Jump to [Agent-native web access](#agent-native-web-access-ai-agent-integrations).
 
-**Ready to try it?** [Get started in the dashboard](https://dashboard.oxylabs.io). To evaluate our products before purchasing, you may request a free trial by submitting an inquiry. Free trials are subject to approval and involve no upfront commitment.
+**Ready to try it?** [Get started in the dashboard](https://dashboard.oxylabs.io/?utm_source=github&utm_medium=referral&utm_content=web-api&groupid=877). To evaluate our products before purchasing, you may request a free trial by submitting an inquiry. Free trials are subject to approval and involve no upfront commitment.
 
 ## Features
 
@@ -488,7 +488,7 @@ Pick by how much of the pipeline you want to own:
 | Web Unblocker | You already have a scraping pipeline and want a proxy-style layer that handles server-side defense challenges | Parsing the HTML |
 | Agent Browser | You need real browser control: clicks, form fills, login state, multi-step interactions | The automation script |
 
-**Credentials are product-specific.** An API key from another Oxylabs product won't work with Web API (it returns `401`). Create a Web API instance in the [dashboard](https://dashboard.oxylabs.io) and generate the key from it.
+**Credentials are product-specific.** An API key from another Oxylabs product won't work with Web API (it returns `401`). Create a Web API instance in the [dashboard](https://dashboard.oxylabs.io/?utm_source=github&utm_medium=referral&utm_content=web-api&groupid=877) and generate the key from it.
 
 ### Oxylabs services
 
@@ -504,7 +504,7 @@ Pick by how much of the pipeline you want to own:
 
 ### Try Web API
 
-- Get started in the  [Oxylabs dashboard](https://dashboard.oxylabs.io): create a Web API instance and generate your API key.
+- Get started in the  [Oxylabs dashboard](https://dashboard.oxylabs.io/?utm_source=github&utm_medium=referral&utm_content=web-api&groupid=877): create a Web API instance and generate your API key.
 - Read the [documentation](https://developers.oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=web-api&groupid=877): the full, up-to-date reference for every endpoint and parameter.
 
 ### Learning resources for developers
@@ -539,6 +539,6 @@ Every documentation page is also available as Markdown by adding `.md` to its UR
 
 ## Support
 
-If you have any questions or issues, email us in [support@oxylabs.io](mailto:support@oxylabs.io) or use the live chat in the [Oxylabs dashboard](https://dashboard.oxylabs.io). When you report a problem, include the `metadata.request_id` from the response.
+If you have any questions or issues, email us in [support@oxylabs.io](mailto:support@oxylabs.io) or use the live chat in the [Oxylabs dashboard](https://dashboard.oxylabs.io/?utm_source=github&utm_medium=referral&utm_content=web-api&groupid=877). When you report a problem, include the `metadata.request_id` from the response.
 
 Follow us on [LinkedIn](https://www.linkedin.com/company/oxylabs-io/), [X](https://x.com/oxylabs), or subscribe to our [YouTube](https://www.youtube.com/@oxylabs) channel.
