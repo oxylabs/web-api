@@ -19,6 +19,8 @@
 - [How Web API differs from other Oxylabs scrapers](#how-web-api-differs-from-other-oxylabs-scrapers)
 - [Resources](#resources)
 - [Support](#support)
+- [Why choose Oxylabs?](#why-choose-oxylabs)
+- [FAQ](#faq)
 
 Welcome to the official repository overview for Oxylabs' [Web API](https://developers.oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=web-api&groupid=877), a reliable, fresh web data collection API for applications and AI agents. This guide is a developer-focused, technical reference covering what Web API is, how it works, its key features, agent integrations, and when it fits your web scraping, web searching, or RAG pipeline workflows. It also serves as the central hub linking to all Web API-related repositories, code examples, and integrations.
 
@@ -499,6 +501,52 @@ Pick by how much of the pipeline you want to own:
 | Fetch protected pages without browser interactions | [Web Unblocker](https://developers.oxylabs.io/products/web-unblocker?utm_source=github&utm_medium=referral&utm_content=web-api&groupid=877) |
 | Click, fill forms, take screenshots, or automate with Playwright or Puppeteer | [Agent Browser](https://developers.oxylabs.io/products/agent-browser?utm_source=github&utm_medium=referral&utm_content=web-api&groupid=877) |
 | Use your own HTTP client with proxy authentication, rotation, or sticky sessions | [Proxies](https://developers.oxylabs.io/products/proxies?utm_source=github&utm_medium=referral&utm_content=web-api&groupid=877) |
+
+## Why choose Oxylabs?
+
+- **Search and read behind one key:** discovery and page content from the same REST interface.
+- **Access handled for you:** JavaScript rendering, proxy rotation and traffic challenges are the service's problem, not your code's.
+- **Output you can use:** Markdown, HTML, structured JSON or a screenshot, chosen per request.
+- **Built for agents:** an integration prompt, agent skills and an MCP server, all maintained by Oxylabs.
+- **Pay for results, not attempts:** you are charged for successfully delivered results — see [pricing](https://oxylabs.io/products/web-api/scrape/pricing?utm_source=github&utm_medium=referral&utm_content=web-api&groupid=877).
+- **Support around the clock:** 24/7 support, trusted by 15,000+ clients globally.
+
+## FAQ
+
+### What is the difference between `/search` and `/scrape`?
+
+`/search` finds pages and returns ranked results with short snippets. `/scrape` reads one page in
+full and returns it as Markdown, HTML, JSON or a screenshot. Snippets are not a substitute for the
+page — anything that has to be accurate should come from a `/scrape` call.
+
+### Why does my API key return 401?
+
+Keys are product-specific. A key from another Oxylabs product will not work here: create a **Web
+API** instance in the [dashboard](https://dashboard.oxylabs.io/?utm_source=github&utm_medium=referral&utm_content=web-api&groupid=877) and generate the key from that instance.
+
+### Do I need an MCP server to use this with an AI agent?
+
+No. There are three routes — an integration prompt, agent skills, and an MCP server — and they are
+compared under [Skills or MCP?](#skills-or-mcp). Skills need no running process; the server gives the
+agent typed tools.
+
+### How many URLs can I send at once?
+
+Async batch delivery takes up to 5,000 jobs per request. Use it rather than pushing real-time
+requests harder; [Delivery modes](#delivery-modes) covers collecting results by polling, webhook or
+cloud storage.
+
+### When should I use AI parsing instead of a dedicated scraper?
+
+Use a dedicated scraper when the target is supported — the fields are standardized and it costs less.
+Use AI parsing when the layout is unusual or the fields are specific to you, which is where
+maintaining extraction logic would otherwise fall on your team.
+
+### How is Web API different from Web Scraper API?
+
+Request model and authentication, mostly: Web API is endpoint-based with a Bearer key, Web Scraper
+API is source-based with a username and password. The full comparison is under
+[Web API vs. Web Scraper API](#web-api-vs-web-scraper-api).
 
 ## Resources
 
